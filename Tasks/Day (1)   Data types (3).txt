@@ -1,0 +1,54 @@
+Day (1)
+
+Day-1 :- C language in (printf , Scanf("%c%i%f",&ch,&_for,&n1),And  (3 Data Types:-(int,float,character) 
+
+Works:-
+/*c:POP (Procedure Oriented Programming)
+
+program
+algorithm
+
+compiler: human==> machine ==> machine => human
+start
+n1=1
+n2=4
+n1+n2=5
+display
+end 
+
+*/
+
+#include<stdio.h>
+//stdio: standard input(scanf()) / output(printf())
+/*#: preprocessor */
+int main()
+//int (%d,%i): +ve -ve 1,4,-5,89
+//float(%f) :+ve -ve 1.5,4.6,-5.56,89.454
+//char (%c): 't' '1' '*'
+{
+	/*
+	 
+	var rules: can not start with num,can not containe space,special 
+	symbols,op,keywords
+	
+	printf("-1 test &&&*");
+	printf("%i",12);
+	printf("%f",-1.2);
+	printf("%c",'2');
+	*/
+	int _for; 
+	float n1;
+	char ch;
+	scanf("%c%i%f",&ch,&_for,&n1);
+	//scanf("%i",&_for);
+	//scanf("%f",&n1);
+	
+	printf("-1 test &&&*\nn2=%i\nn2=%.2f ch=%c",_for,n1,ch);
+	return 0;
+}
+
+
+
+
+
+
