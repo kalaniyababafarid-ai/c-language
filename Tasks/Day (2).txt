@@ -1,0 +1,10 @@
+#include<stdio.h>
+int main()
+{
+	int x=9;
+	
+	printf("%d\n",x);//9
+	printf("%d\n",x++);//9===> 10
+	printf("%d\n",x);//10
+	return 0;
+}
