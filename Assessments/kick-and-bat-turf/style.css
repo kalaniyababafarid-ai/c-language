@@ -1,0 +1,428 @@
+/* Kick & Bat Turf — Custom Stylesheet (R8 & R9) */
+
+:root {
+  --turf-dark: #0b3326;
+  --turf-primary: #14532d;
+  --turf-green: #15803d;
+  --turf-mint: #dcfce7;
+  --turf-amber: #f59e0b;
+  --turf-amber-hover: #d97706;
+  --turf-bg-alt: #f3f7f4;
+  --turf-border: #dce5df;
+  --turf-text: #1e293b;
+  --turf-muted: #52606d;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--turf-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.turf-navbar {
+  background-color: var(--turf-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.turf-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.turf-navbar .nav-link:hover,
+.turf-navbar .nav-link:focus {
+  color: #fde68a;
+}
+
+/* Buttons */
+.btn-amber {
+  background-color: var(--turf-amber);
+  border-color: var(--turf-amber);
+  color: #1c1917;
+}
+
+.btn-amber:hover,
+.btn-amber:focus {
+  background-color: var(--turf-amber-hover);
+  border-color: var(--turf-amber-hover);
+  color: #1c1917;
+}
+
+.btn-turf {
+  background-color: var(--turf-green);
+  border-color: var(--turf-green);
+  color: #ffffff;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.btn-turf:hover,
+.btn-turf:focus {
+  background-color: var(--turf-primary);
+  border-color: var(--turf-primary);
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero-section {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 48px,
+      transparent 48px,
+      transparent 96px
+    ),
+    linear-gradient(135deg, #0b3326 0%, #14532d 58%, #166534 100%);
+  padding: 4.5rem 0;
+  color: #ffffff;
+}
+
+.hero-badge {
+  background-color: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #dcfce7;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+.hero-subtitle {
+  color: rgba(240, 253, 244, 0.9);
+  font-size: 1.08rem;
+  max-width: 580px;
+}
+
+.hero-info-card {
+  background-color: rgba(7, 34, 25, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hero-info-title {
+  color: #bbf7d0;
+  letter-spacing: 0.8px;
+}
+
+.hero-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.92rem;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.stat-value {
+  color: #ffffff;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Section Utilities */
+.turf-section-alt {
+  background-color: var(--turf-bg-alt);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--turf-green);
+}
+
+.section-title {
+  font-weight: 800;
+  color: var(--turf-dark);
+  letter-spacing: -0.3px;
+}
+
+/* About Feature Boxes */
+.feature-box {
+  background-color: var(--turf-bg-alt);
+  border: 1px solid var(--turf-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.feature-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--turf-dark);
+  color: #fde68a;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Pricing Cards */
+.pricing-card {
+  border: 1px solid var(--turf-border);
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 18px rgba(11, 51, 38, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(11, 51, 38, 0.11);
+}
+
+.pricing-card-featured {
+  border: 2px solid var(--turf-green);
+}
+
+.tier-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.tier-offpeak {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.tier-peak {
+  background-color: #14532d;
+  color: #ffffff;
+}
+
+.tier-weekend {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.price-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--turf-dark);
+  line-height: 1.1;
+}
+
+.price-unit {
+  font-size: 0.95rem;
+  color: var(--turf-muted);
+  font-weight: 500;
+}
+
+.pricing-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.pricing-list li:last-child {
+  margin-bottom: 0;
+}
+
+.pricing-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--turf-green);
+  font-weight: 800;
+}
+
+/* 10% Discount Banner */
+.discount-banner {
+  background: linear-gradient(135deg, #0b3326 0%, #15803d 100%);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 8px 20px rgba(11, 51, 38, 0.14);
+}
+
+.discount-text {
+  color: rgba(240, 253, 244, 0.92);
+}
+
+.discount-pill {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fef3c7;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+}
+
+/* Timings Table */
+.timings-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--turf-border);
+}
+
+.turf-table thead {
+  background-color: var(--turf-dark);
+  color: #ffffff;
+}
+
+.turf-table thead th {
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.9rem 1rem;
+  white-space: nowrap;
+  border-bottom: none;
+}
+
+.turf-table tbody td {
+  padding: 0.78rem 1rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.peak-row {
+  background-color: #fbfdfc;
+}
+
+.badge-offpeak {
+  background-color: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+  padding: 0.35em 0.7em;
+}
+
+.badge-peak {
+  background-color: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  padding: 0.35em 0.7em;
+}
+
+/* Booking Card & Form */
+.booking-card {
+  border-radius: 18px;
+  border: 1px solid var(--turf-border);
+}
+
+.form-control,
+.form-select {
+  border-color: #cbd5e1;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--turf-green);
+  box-shadow: 0 0 0 0.2rem rgba(21, 128, 61, 0.18);
+}
+
+/* Footer */
+.turf-footer {
+  background-color: var(--turf-dark);
+}
+
+.footer-heading {
+  color: #bbf7d0;
+  letter-spacing: 0.7px;
+}
+
+.footer-muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-links li {
+  margin-bottom: 0.45rem;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: #fde68a;
+  text-decoration: underline;
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive Adjustments (360px mobile & 768px tablet) */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding: 3rem 0;
+  }
+
+  .price-amount {
+    font-size: 1.75rem;
+  }
+
+  .hero-stat {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-section .btn-lg {
+    width: 100%;
+  }
+
+  .turf-table thead th,
+  .turf-table tbody td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .discount-pill {
+    font-size: 0.76rem;
+    white-space: normal;
+  }
+}
