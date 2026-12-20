@@ -1,0 +1,59 @@
+Flowchart Execution Trace
+Page: Recharge Flowchart (session_01/recharge_flowchart.drawio)
+
+====================================================================
+CASE 1
+Daily data required: 1.5 GB
+Days required: 28
+Expected path: Suitable plan found (Plan A)
+====================================================================
+
+1. Start
+2. Display Recharge Plans: Plan A: ₹199, 28 days, 1.5 GB/day Plan B: ₹299, 28 days, 2 GB/day Plan C: ₹399, 56 days, 2 GB/day
+3. Input Daily Data Required (GB)
+   -> Input given: 1.5 GB
+4. Input Number of Days Required
+   -> Input given: 28
+5. Set Selected Plan = None, Lowest Price = Not Set
+6. Plan A suitable? (1.5 GB >= Data AND 28 >= Days)
+   -> Check: 1.5 >= 1.5 AND 28 >= 28 is True -> Follow "Yes"
+7. Select Plan A (₹199, 28 days, 1.5 GB/day) Lowest Price = ₹199
+8. Plan B suitable? (2 GB >= Data AND 28 >= Days)
+   -> Check: 2 >= 1.5 AND 28 >= 28 is True -> Follow "Yes"
+9. No Plan Selected OR ₹299 < Lowest Price?
+   -> Check: Plan A is already selected AND ₹299 < ₹199 is False -> Follow "No"
+10. Plan C suitable? (2 GB >= Data AND 56 >= Days)
+    -> Check: 2 >= 1.5 AND 56 >= 28 is True -> Follow "Yes"
+11. No Plan Selected OR ₹399 < Lowest Price?
+    -> Check: Plan A is already selected AND ₹399 < ₹199 is False -> Follow "No"
+12. Is a suitable plan selected?
+    -> Check: Selected Plan is Plan A -> Follow "Yes"
+13. Display Selected Cheapest Plan and Details
+    -> Output: Plan A (₹199, 28 days, 1.5 GB/day)
+14. End
+
+====================================================================
+CASE 2
+Daily data required: 10 GB
+Days required: 28
+Expected path: No suitable plan available
+====================================================================
+
+1. Start
+2. Display Recharge Plans: Plan A: ₹199, 28 days, 1.5 GB/day Plan B: ₹299, 28 days, 2 GB/day Plan C: ₹399, 56 days, 2 GB/day
+3. Input Daily Data Required (GB)
+   -> Input given: 10 GB
+4. Input Number of Days Required
+   -> Input given: 28
+5. Set Selected Plan = None, Lowest Price = Not Set
+6. Plan A suitable? (1.5 GB >= Data AND 28 >= Days)
+   -> Check: 1.5 >= 10 is False -> Follow "No"
+7. Plan B suitable? (2 GB >= Data AND 28 >= Days)
+   -> Check: 2 >= 10 is False -> Follow "No"
+8. Plan C suitable? (2 GB >= Data AND 56 >= Days)
+   -> Check: 2 >= 10 is False -> Follow "No"
+9. Is a suitable plan selected?
+   -> Check: Selected Plan is None -> Follow "No"
+10. Display "No suitable plan available"
+    -> Output: No suitable plan available
+11. End
