@@ -1,0 +1,81 @@
+DEBUG RUN LOG - parking_fee_bugs.c
+===================================
+
+================================================================
+BEFORE FIX
+================================================================
+
+1. Bug 1: Runtime Error (missing '&' in scanf)
+----------------------------------------------
+Buggy line:
+    scanf("%d", h);
+
+Compiler command:
+    gcc -Wall parking_fee_bugs.c -o parking_fee_bugs.exe
+
+Actual GCC warnings captured:
+parking_fee_bugs.c: In function 'main':
+parking_fee_bugs.c:12:13: warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' [-Wformat=]
+   12 |     scanf("%d", h);
+      |            ~^   ~
+      |             |   |
+      |             |   int
+      |             int *
+parking_fee_bugs.c:12:5: warning: 'h' is used uninitialized [-Wuninitialized]
+   12 |     scanf("%d", h);
+      |     ^~~~~~~~~~~~~~
+parking_fee_bugs.c:5:9: note: 'h' was declared here
+    5 |     int h;
+      |         ^
+
+Controlled test run (input: F, 3):
+ExitCode: 0 (0x00000000)
+Enter vehicle type (T for Two-wheeler, F for Four-wheeler): Enter parked hours: Error: Parked hours must be at least 1.
+
+Diagnosis:
+Passing uninitialized 'h' (type int) instead of '&h' (type int *) causes undefined behavior.
+In this controlled run, 'scanf' failed to store the input into 'h', leaving 'h' below 1 and triggering the invalid-hours error message instead of reading 3 (on other systems/runs this can cause a segmentation fault / access violation).
+Fix: Restore the address-of operator: scanf("%d", &h);
+
+2. Bug 2: Logic Error (first hour charged instead of free)
+----------------------------------------------------------
+Buggy lines:
+    f = h * 10;   (for T)
+    f = h * 30;   (for F)
+
+Temporary debug printf() statements added to inspect vehicle type, parked hours, and calculated fee.
+
+Actual program output BEFORE FIX (input: F, 3):
+Enter vehicle type (T for Two-wheeler, F for Four-wheeler): Enter parked hours: [DEBUG] Entered vehicle type: F
+[DEBUG] Entered parked hours: 3
+[DEBUG] Calculated fee: Rs. 90
+Parking fee: Rs. 90
+
+Incorrect fee before fix: Rs. 90 (expected Rs. 60).
+Diagnosis:
+The input values were read correctly (vehicle type = F, parked hours = 3),
+but the formula charged all 3 hours (3 * 30 = 90) instead of keeping the first hour free ((3 - 1) * 30 = 60).
+Fix: Subtract 1 hour before multiplying by the hourly rate:
+    f = (h - 1) * 10;   (for T)
+    f = (h - 1) * 30;   (for F)
+All temporary [DEBUG] printf() statements were then removed.
+
+================================================================
+AFTER FIX
+================================================================
+
+Compiler command:
+    gcc -Wall parking_fee_bugs.c -o parking_fee_bugs.exe
+Result: Compiled with zero warnings and zero errors (exit code 0).
+
+Actual program output AFTER FIX (input: F, 3):
+Enter vehicle type (T for Two-wheeler, F for Four-wheeler): Enter parked hours: Parking fee: Rs. 60
+
+Additional verification tests AFTER FIX:
+Input: T, 1
+Enter vehicle type (T for Two-wheeler, F for Four-wheeler): Enter parked hours: Parking fee: Rs. 0
+
+Input: F, 0
+Enter vehicle type (T for Two-wheeler, F for Four-wheeler): Enter parked hours: Error: Parked hours must be at least 1.
+
+Final fee for F and 3 hours: Rs. 60 (matches expected Rs. 60).

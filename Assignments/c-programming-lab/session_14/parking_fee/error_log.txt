@@ -1,0 +1,23 @@
+GCC Compile Errors for parking_fee_bugs.c (command: gcc parking_fee_bugs.c -o parking_fee_bugs.exe)
+==================================================================================================
+
+parking_fee_bugs.c: In function 'main':
+parking_fee_bugs.c:9:21: error: expected ';' before 'printf'
+    9 |     scanf(" %c", &t)
+      |                     ^
+      |                     ;
+   10 |
+   11 |     printf("Enter parked hours: ");
+      |     ~~~~~~
+parking_fee_bugs.c:17:14: error: 'hrs' undeclared (first use in this function)
+   17 |         f = (hrs - 1) * 10;
+      |              ^~~
+parking_fee_bugs.c:17:14: note: each undeclared identifier is reported only once for each function it appears in
+parking_fee_bugs.c:26:5: error: expected declaration or statement at end of input
+   26 |     return 0;
+      |     ^~~~~~
+
+Summary of the Three Intentional Compile Errors:
+1. Line 9, Column 21 - Missing semicolon after scanf(" %c", &t)
+2. Line 17, Column 14 - Misspelt variable name 'hrs' (should be 'h')
+3. Line 26, Column 5 - Missing closing brace '}' at end of main()
